@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bin Assignment</title>
+  <style>
+	body {
+	  font-family: Arial, sans-serif;
+	  margin: 20px;
+	}
+	input, button {
+	  margin: 5px 0;
+	}
+	.result {
+	  margin-top: 10px;
+	  font-weight: bold;
+	}
+  </style>
+</head>
+<body>
+  <h1>Bin Assignment App</h1>
+  <form id="binForm">
+	<label for="integerInput">Enter an integer:</label><br>
+	<input type="number" id="integerInput" required><br>
+	<label for="binLimitsInput">Enter bin limits (comma-separated):</label><br>
+	<input type="text" id="binLimitsInput" placeholder="e.g., 10,20,30" required><br>
+	<button type="submit">Assign to Bin</button>
+  </form>
+  <div class="result" id="result"></div>
+
+  <script>
+	function assignToBin(value, binLimits) {
+	  for (let i = 0; i < binLimits.length; i++) {
+		if (value <= binLimits[i]) {
+		  return i + 1; // Bin numbers start from 1
+		}
+	  }
+	  return binLimits.length + 1; // If value exceeds all bins
+	}
+
+	document.getElementById('binForm').addEventListener('submit', function(event) {
+	  event.preventDefault();
+
+	  const integerInput = parseInt(document.getElementById('integerInput').value, 10);
+	  const binLimitsInput = document.getElementById('binLimitsInput').value.split(',').map(Number);
+
+	  if (isNaN(integerInput) || binLimitsInput.some(isNaN)) {
+		document.getElementById('result').textContent = 'Please enter valid inputs.';
+		return;
+	  }
+
+	  const bin = assignToBin(integerInput, binLimitsInput);
+	  document.getElementById('result').textContent = `The integer ${integerInput} belongs to bin ${bin}.`;
+	});
+  </script>
+</body>
+</html>
